@@ -1,0 +1,6 @@
+resource_group_name = "rg-modern-webapp"
+
+mongodb_public_key  = "XXXX"
+mongodb_private_key = "XXXX"
+
+mongodb_org_id = "XXXX"

@@ -1,0 +1,33 @@
+name: Deploy App
+
+on:
+  push:
+    paths:
+      - backend/**
+      - frontend/**
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - run: npm install
+      working-directory: backend
+
+    - name: Deploy Backend
+      uses: azure/webapps-deploy@v2
+      with:
+        app-name: node-api-app
+        package: backend
+
+    - name: Deploy Static Web App
+      uses: Azure/static-web-apps-deploy@v1
+      with:
+        app_location: frontend
